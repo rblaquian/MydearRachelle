@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Rachelle</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: #fff;
+        }
+
+        .container {
+            text-align: center;
+            width: 100%;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        .scene {
+            position: relative;
+            height: 500px;
+            margin-bottom: 20px;
+        }
+
+        /* Gift Box Styles */
+        .gift-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+            transition: all 0.5s ease;
+            z-index: 10;
+        }
+
+        .gift-box {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(45deg, #e94560, #ff6b6b);
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.5s ease;
+        }
+
+        .gift-box:hover {
+            transform: scale(1.05);
+        }
+
+        .gift-lid {
+            width: 160px;
+            height: 40px;
+            background: linear-gradient(45deg, #e94560, #ff5252);
+            border-radius: 10px 10px 0 0;
+            position: absolute;
+            top: -40px;
+            left: -5px;
+            z-index: 2;
+            transition: transform 1s ease;
+        }
+
+        .gift-bow {
+            width: 40px;
+            height: 40px;
+            background: #ffd700;
+            position: absolute;
+            top: -60px;
+            left: 55px;
+            border-radius: 50%;
+            z-index: 3;
+        }
+
+        .gift-bow::before, .gift-bow::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 30px;
+            background: #ffd700;
+            border-radius: 20px;
+        }
+
+        .gift-bow::before {
+            top: 20px;
+            left: -20px;
+            transform: rotate(-45deg);
+        }
+
+        .gift-bow::after {
+            top: 20px;
+            right: -20px;
+            transform: rotate(45deg);
+        }
+
+        .gift-box.open .gift-lid {
+            transform: translateY(-100px) rotate(-15deg);
+        }
+
+        .gift-box.open {
+            transform: scale(0.8);
+            opacity: 0.7;
+        }
+
+        /* Cake Styles */
+        .cake-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            transition: transform 1s ease;
+            z-index: 1;
+        }
+
+        .cake {
+            width: 200px;
+            height: 120px;
+            background: linear-gradient(to bottom, #f8c8dc, #f5a6c8);
+            border-radius: 10px 10px 0 0;
+            position: relative;
+        }
+
+        .cake-top {
+            width: 220px;
+            height: 40px;
+            background: linear-gradient(to bottom, #ffb6c1, #ff8fa3);
+            border-radius: 50%;
+            position: absolute;
+            top: -20px;
+            left: -10px;
+        }
+
+        .cake-bottom {
+            width: 240px;
+            height: 30px;
+            background: linear-gradient(to bottom, #ff8fa3, #ff6b8b);
+            border-radius: 10px;
+            position: absolute;
+            bottom: -30px;
+            left: -20px;
+        }
+
+        /* Candle Styles */
+        .candle {
+            width: 15px;
+            height: 40px;
+            background: linear-gradient(to bottom, #ffffff, #ffcccb);
+            border-radius: 5px;
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .flame {
+            width: 20px;
+            height: 30px;
+            background: linear-gradient(to bottom, #ffef00, #ff8800);
+            border-radius: 50% 50% 20% 20%;
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: flicker 1s infinite alternate;
+            box-shadow: 0 0 20px #ff8800;
+        }
+
+        @keyframes flicker {
+            0% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.1); }
+            100% { transform: translateX(-50%) scale(0.9); }
+        }
+
+        /* Message Styles */
+        .message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            background: #ff6b8b;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: 80%;
+            transition: transform 1s ease;
+            z-index: 10;
+            border: 2px solid #ff8fa3;
+        }
+
+        .message h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .message p {
+            font-size: 1.5rem;
+            line-height: 1.6;
+            color: #fff;
+        }
+
+        .message .signature {
+            margin-top: 20px;
+            font-style: italic;
+            color: #ffd700;
+            font-size: 1.3rem;
+        }
+
+        /* Instruction Styles */
+        .instruction {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            color: #aaa;
+            transition: opacity 1s ease;
+        }
+
+        /* Blow Button Styles */
+        .blow-button {
+            background: linear-gradient(45deg, #e94560, #ff6b6b);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+
+        .blow-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Floating Hearts */
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #e94560;
+            transform: rotate(45deg);
+            opacity: 0;
+        }
+
+        .heart:before, .heart:after {
+            content: '';
+            width: 20px;
+            height: 20px;
+            background: #e94560;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .heart:before {
+            top: -10px;
+            left: 0;
+        }
+
+        .heart:after {
+            top: 0;
+            left: -10px;
+        }
+
+        /* Floating Text Animation */
+        .floating-text {
+            position: absolute;
+            font-size: 1.2rem;
+            color: #ffd700;
+            opacity: 0;
+            animation: floatUp 8s linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(10deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            .message h1 {
+                font-size: 2rem;
+            }
+            
+            .message p {
+                font-size: 1.2rem;
+            }
+            
+            .gift-box {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .gift-lid {
+                width: 130px;
+            }
+            
+            .cake {
+                width: 180px;
+            }
+            
+            .cake-top {
+                width: 200px;
+            }
+            
+            .cake-bottom {
+                width: 220px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="scene">
+            <!-- Gift Box -->
+            <div class="gift-container">
+                <div class="gift-box">
+                    <div class="gift-lid"></div>
+                    <div class="gift-bow"></div>
+                </div>
+            </div>
+
+            <!-- Cake -->
+            <div class="cake-container">
+                <div class="cake">
+                    <div class="cake-top"></div>
+                    <div class="cake-bottom"></div>
+                    <div class="candle">
+                        <div class="flame"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Message -->
+            <div class="message">
+                <h1>Happy Birthday Rachelle! 💖</h1>
+                <p>I love you, enjoy your day.</p>
+                <p class="signature">- rubelene</p>
+            </div>
+        </div>
+
+        <!-- Instruction -->
+        <div class="instruction" id="instruction">Click on the gift box to open it!</div>
+
+        <!-- Blow Button -->
+        <button class="blow-button" id="blowButton">Blow Out the Candle</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const giftBox = document.querySelector('.gift-box');
+            const cakeContainer = document.querySelector('.cake-container');
+            const instruction = document.getElementById('instruction');
+            const blowButton = document.getElementById('blowButton');
+            const message = document.querySelector('.message');
+            const flame = document.querySelector('.flame');
+            
+            // Create audio context for the birthday song
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            let isPlaying = false;
+            
+            // Show instruction after a short delay
+            setTimeout(() => {
+                instruction.style.opacity = '1';
+            }, 1000);
+            
+            // Gift box click event
+            giftBox.addEventListener('click', function() {
+                // Remove instruction
+                instruction.style.opacity = '0';
+                
+                // Add open class to gift box
+                giftBox.classList.add('open');
+                
+                // Play birthday song
+                playBirthdaySong();
+                
+                // Create floating hearts
+                createHearts();
+                
+                // Show cake after gift opens
+                setTimeout(() => {
+                    cakeContainer.style.transform = 'translate(-50%, -50%) scale(1)';
+                    
+                    // Show blow button after cake appears
+                    setTimeout(() => {
+                        blowButton.style.opacity = '1';
+                    }, 1000);
+                }, 1000);
+            });
+            
+            // Blow button click event
+            blowButton.addEventListener('click', function() {
+                // Extinguish flame
+                flame.style.opacity = '0';
+                
+                // Create floating text messages
+                createFloatingText();
+                
+                // Show message after a delay
+                setTimeout(() => {
+                    message.style.transform = 'translate(-50%, -50%) scale(1)';
+                }, 2000);
+            });
+            
+            // Create floating hearts function
+            function createHearts() {
+                for (let i = 0; i < 20; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.className = 'heart';
+                        heart.style.left = Math.random() * 100 + 'vw';
+                        heart.style.top = '100vh';
+                        heart.style.opacity = '0.7';
+                        heart.style.transform = `rotate(45deg) scale(${Math.random() * 0.5 + 0.5})`;
+                        
+                        document.body.appendChild(heart);
+                        
+                        // Animate heart
+                        const animation = heart.animate([
+                            { transform: `translate(0, 0) rotate(45deg)`, opacity: 0.7 },
+                            { transform: `translate(${Math.random() * 100 - 50}px, -100vh) rotate(45deg)`, opacity: 0 }
+                        ], {
+                            duration: Math.random() * 3000 + 3000,
+                            easing: 'cubic-bezier(0.1, 0.8, 0.2, 1)'
+                        });
+                        
+                        // Remove heart after animation
+                        animation.onfinish = () => {
+                            heart.remove();
+                        };
+                    }, i * 200);
+                }
+            }
+            
+            // Create floating text function
+            function createFloatingText() {
+                const messages = [
+                    "You're amazing", "So special", "Beautiful soul", "Meant to be happy", 
+                    "Loved deeply", "Treasured always", "Worthy of joy", "Incredible person"
+                ];
+                
+                for (let i = 0; i < messages.length; i++) {
+                    setTimeout(() => {
+                        const text = document.createElement('div');
+                        text.className = 'floating-text';
+                        text.textContent = messages[i];
+                        text.style.left = Math.random() * 80 + 10 + 'vw';
+                        text.style.top = '80vh';
+                        
+                        document.body.appendChild(text);
+                        
+                        // Remove text after animation
+                        setTimeout(() => {
+                            text.remove();
+                        }, 8000);
+                    }, i * 1000); // One message per second
+                }
+            }
+            
+            // Play birthday song using Web Audio API
+            function playBirthdaySong() {
+                if (isPlaying) return;
+                
+                isPlaying = true;
+                
+                // Normal tempo Happy Birthday
+                const notes = [
+                    { note: 'G4', duration: 0.5 },
+                    { note: 'G4', duration: 0.5 },
+                    { note: 'A4', duration: 1 },
+                    { note: 'G4', duration: 1 },
+                    { note: 'C5', duration: 1 },
+                    { note: 'B4', duration: 2 },
+                    
+                    { note: 'G4', duration: 0.5 },
+                    { note: 'G4', duration: 0.5 },
+                    { note: 'A4', duration: 1 },
+                    { note: 'G4', duration: 1 },
+                    { note: 'D5', duration: 1 },
+                    { note: 'C5', duration: 2 },
+                    
+                    { note: 'G4', duration: 0.5 },
+                    { note: 'G4', duration: 0.5 },
+                    { note: 'G5', duration: 1 },
+                    { note: 'E5', duration: 1 },
+                    { note: 'C5', duration: 1 },
+                    { note: 'B4', duration: 1 },
+                    { note: 'A4', duration: 2 },
+                    
+                    { note: 'F5', duration: 0.5 },
+                    { note: 'F5', duration: 0.5 },
+                    { note: 'E5', duration: 1 },
+                    { note: 'C5', duration: 1 },
+                    { note: 'D5', duration: 1 },
+                    { note: 'C5', duration: 2 }
+                ];
+                
+                const noteFreq = {
+                    'G4': 392.00,
+                    'A4': 440.00,
+                    'B4': 493.88,
+                    'C5': 523.25,
+                    'D5': 587.33,
+                    'E5': 659.25,
+                    'F5': 698.46,
+                    'G5': 783.99
+                };
+                
+                let currentTime = audioContext.currentTime;
+                
+                notes.forEach((noteObj, index) => {
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.frequency.value = noteFreq[noteObj.note];
+                    oscillator.type = 'sine';
+                    
+                    // Fade in and out for each note
+                    gainNode.gain.setValueAtTime(0, currentTime);
+                    gainNode.gain.linearRampToValueAtTime(0.2, currentTime + 0.05);
+                    gainNode.gain.linearRampToValueAtTime(0, currentTime + noteObj.duration - 0.05);
+                    
+                    oscillator.start(currentTime);
+                    oscillator.stop(currentTime + noteObj.duration);
+                    
+                    currentTime += noteObj.duration;
+                });
+                
+                // Set a timeout to reset the playing flag when the song ends
+                setTimeout(() => {
+                    isPlaying = false;
+                }, currentTime - audioContext.currentTime);
+            }
+        });
+    </script>
+</body>
+</html>
